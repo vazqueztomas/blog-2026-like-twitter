@@ -1,0 +1,33 @@
+{% extends "base.html" %} {% block content %}
+<div class="auth-container">
+  <div class="auth-card">
+    <h1>Login</h1>
+
+    {% if error %}
+    <p style="color: red; text-align: center">{{ error }}</p>
+    {% endif %}
+
+    <form action="/login" method="post" style="box-shadow: none; padding: 0">
+      <label
+        for="username"
+        style="text-align: left; display: block; margin-bottom: 5px"
+        >Username</label
+      >
+      <input type="text" name="username" required style="margin-bottom: 15px" />
+      <label
+        for="password"
+        style="text-align: left; display: block; margin-bottom: 5px"
+        >Password</label
+      >
+      <input
+        type="password"
+        name="password"
+        required
+        style="margin-bottom: 20px" />
+      <button type="submit" style="width: 100%; justify-content: center">
+        Login
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

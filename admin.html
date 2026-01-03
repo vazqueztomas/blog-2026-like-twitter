@@ -1,0 +1,53 @@
+{% extends "base.html" %} {% block head %}
+<link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet" />
+{% endblock %} {% block content %}
+<h1>Create New Post</h1>
+
+<form action="/posts" method="post">
+  <label for="title">Title</label>
+  <input
+    type="text"
+    id="title"
+    name="title"
+    required
+    placeholder="Enter post title" />
+
+  <label for="tags">Tags</label>
+  <input
+    type="text"
+    id="tags"
+    name="tags"
+    placeholder="tech, life, argentina (comma separated)" />
+
+  <label for="content">Content</label>
+  <!-- Hidden input to store the HTML from Quill -->
+  <input type="hidden" name="content" id="hidden-content" />
+
+  <!-- Quill Editor Container -->
+  <div id="editor" style="height: 300px; background: white"></div>
+
+  <button type="submit">Publish</button>
+</form>
+
+<script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+<script>
+  var quill = new Quill("#editor", {
+    theme: "snow",
+    placeholder: "Write your thoughts with bold text, images, and more...",
+    modules: {
+      toolbar: [
+        ["bold", "italic", "underline"],
+        ["link", "image"],
+        [{ list: "ordered" }, { list: "bullet" }],
+      ],
+    },
+  });
+
+  var form = document.querySelector("form");
+  form.onsubmit = function () {
+    // Populate hidden input with editor HTML content before submit
+    var content = document.querySelector("#hidden-content");
+    content.value = quill.root.innerHTML;
+  };
+</script>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %} {% block content %}
+<h1>Find People</h1>
+
+<form action="/search-users" method="get" class="filter-section">
+  <input
+    type="text"
+    name="q"
+    placeholder="Search by username..."
+    value="{{ q or '' }}"
+    required />
+  <button type="submit">Search</button>
+</form>
+
+{% if q %}
+<h2>Results for "{{ q }}"</h2>
+{% if users %} {% for u in users %}
+<div
+  class="post"
+  style="display: flex; justify-content: space-between; align-items: center">
+  <h2 style="margin: 0; border: none">@{{ u.username }}</h2>
+  <a
+    href="/u/{{ u.username }}"
+    style="
+      background-color: var(--primary-color);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+    "
+    >View Profile</a
+  >
+</div>
+{% endfor %} {% else %}
+<p>No users found matching "{{ q }}".</p>
+{% endif %} {% endif %} {% endblock %}

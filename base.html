@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UV Blog</title>
+    <!-- Import Nunito font for a friendly, rounded look -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet" />
+    <style>
+      :root {
+        /* Argentina Pastel Palette */
+        --bg-color: #f0f8ff; /* AliceBlue - very light blue */
+        --card-bg: #ffffff;
+        --primary-color: #75c9f0; /* Pastel Celeste (Sky Blue) */
+        --primary-hover: #5ab1d8;
+        --accent-color: #f9e07f; /* Pastel Sun Yellow */
+        --text-color: #4a5568; /* Soft dark grey */
+        --heading-color: #2d3748;
+        --border-radius: 16px;
+        --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05),
+          0 4px 6px -2px rgba(0, 0, 0, 0.025);
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        line-height: 1.6;
+      }
+
+      nav {
+        background-color: var(--card-bg);
+        padding: 15px 30px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+        margin-bottom: 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: var(--heading-color);
+        font-weight: 700;
+        font-size: 1.1rem;
+        padding: 10px 20px;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+      }
+
+      nav a:hover {
+        background-color: var(--primary-color);
+        color: white;
+      }
+
+      h1 {
+        color: var(--heading-color);
+        text-align: center;
+        margin-bottom: 40px;
+        font-size: 2.5rem;
+      }
+
+      .post {
+        background-color: var(--card-bg);
+        border: none;
+        padding: 30px;
+        margin-bottom: 30px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+        transition: transform 0.2s ease;
+      }
+
+      .post:hover {
+        transform: translateY(-5px);
+      }
+
+      .post h2 {
+        color: var(--heading-color);
+        margin-top: 0;
+        font-size: 1.8rem;
+        border-bottom: 4px solid var(--accent-color);
+        display: inline-block;
+        padding-bottom: 5px;
+        border-radius: 2px;
+      }
+
+      form {
+        background-color: var(--card-bg);
+        padding: 40px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      label {
+        font-weight: 700;
+        color: var(--heading-color);
+      }
+
+      input,
+      textarea {
+        padding: 15px;
+        font-size: 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        font-family: inherit;
+        transition: border-color 0.3s ease;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--primary-color);
+      }
+
+      button {
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        align-self: flex-start;
+        margin-top: 10px;
+        box-shadow: 0 4px 6px rgba(117, 201, 240, 0.4);
+      }
+
+      button:hover {
+        background-color: var(--primary-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 8px rgba(117, 201, 240, 0.6);
+      }
+
+      /* Filter Section */
+      .filter-section {
+        background-color: var(--card-bg);
+        padding: 20px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+        margin-bottom: 30px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .filter-section input {
+        flex: 1;
+        min-width: 150px;
+      }
+      .filter-section button {
+        margin-top: 0;
+        padding: 15px 25px;
+      }
+      .meta {
+        font-size: 0.9rem;
+        color: #718096;
+        margin-bottom: 10px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .tag {
+        background-color: var(--bg-color);
+        color: var(--primary-color);
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      /* Quill Editor Tweaks */
+      .ql-toolbar {
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+        border-color: #e2e8f0 !important;
+        background-color: #f8fafc;
+      }
+      .ql-container {
+        border-color: #e2e8f0 !important;
+        border-bottom-left-radius: 12px;
+        border-bottom-right-radius: 12px;
+        font-family: "Nunito", sans-serif !important;
+        font-size: 1rem;
+      }
+
+      /* Search Popup Styles */
+      .search-container {
+        position: relative;
+        width: 300px;
+      }
+      .search-container input {
+        width: 100%;
+        padding: 10px 15px;
+        border-radius: 30px;
+        border: 1px solid #e2e8f0;
+        background-color: #f8fafc;
+      }
+      .search-results-popup {
+        position: absolute;
+        top: 110%;
+        left: 0;
+        right: 0;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        display: none;
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+      }
+      .search-result-item {
+        display: block;
+        padding: 12px 15px;
+        text-decoration: none;
+        color: var(--text-color);
+        border-bottom: 1px solid #f1f5f9;
+        font-weight: 600;
+      }
+      .search-result-item:hover {
+        background-color: #f0f8ff;
+        color: var(--primary-color);
+      }
+      .search-result-item:last-child {
+        border-bottom: none;
+      }
+
+      /* Timeline Styles */
+      .feed-container {
+        position: relative;
+        padding-left: 25px;
+        border-left: 2px solid #e2e8f0;
+        margin-left: 15px;
+      }
+      .post-bullet {
+        position: absolute;
+        left: -32px;
+        top: 25px;
+        width: 12px;
+        height: 12px;
+        background-color: var(--primary-color);
+        border-radius: 50%;
+        border: 3px solid var(--bg-color);
+      }
+      .nav-profile-pic {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--primary-color);
+      }
+
+      /* Post Header with Avatar */
+      .post-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+      .post-avatar-small {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #e2e8f0;
+      }
+      .post-user-info {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+      }
+      .post-user-link {
+        color: var(--heading-color);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1rem;
+      }
+      .post-user-link:hover {
+        text-decoration: underline;
+      }
+      .post-date {
+        font-size: 0.8rem;
+        color: #a0aec0;
+      }
+
+      /* Auth Card Styles */
+      .auth-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 60vh;
+      }
+      .auth-card {
+        background: white;
+        padding: 40px;
+        border-radius: var(--border-radius);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+      }
+    </style>
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <nav>
+      <a href="/">Home</a>
+
+      <!-- Search Bar -->
+      <div class="search-container">
+        <input
+          type="text"
+          id="nav-search"
+          placeholder="Search users..."
+          autocomplete="off" />
+        <div id="search-results" class="search-results-popup"></div>
+      </div>
+
+      {% if user %}
+      <a href="/new-post">New Post +</a>
+      <a href="/u/{{ user.username }}" style="padding: 5px">
+        {% if user.profile_picture %}
+        <img
+          src="{{ user.profile_picture }}"
+          alt="{{ user.username }}"
+          class="nav-profile-pic" />
+        {% else %}
+        <img
+          src="https://ui-avatars.com/api/?name={{ user.username }}&background=random"
+          alt="{{ user.username }}"
+          class="nav-profile-pic" />
+        {% endif %}
+      </a>
+      <a href="/logout" style="font-weight: normal; font-size: 0.9rem"
+        >Logout</a
+      >
+      {% else %}
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+      {% endif %}
+    </nav>
+
+    <main>{% block content %}{% endblock %}</main>
+
+    <script>
+      const searchInput = document.getElementById("nav-search");
+      const searchResults = document.getElementById("search-results");
+
+      searchInput.addEventListener("input", async e => {
+        const q = e.target.value.trim();
+
+        if (q.length === 0) {
+          searchResults.style.display = "none";
+          return;
+        }
+
+        try {
+          const response = await fetch(
+            `/api/search-users?q=${encodeURIComponent(q)}`
+          );
+          const users = await response.json();
+
+          searchResults.innerHTML = "";
+          if (users.length > 0) {
+            users.forEach(user => {
+              const item = document.createElement("a");
+              item.href = `/u/${user.username}`;
+              item.className = "search-result-item";
+              item.textContent = `@${user.username}`;
+              searchResults.appendChild(item);
+            });
+            searchResults.style.display = "block";
+          } else {
+            searchResults.style.display = "none";
+          }
+        } catch (error) {
+          console.error("Search error:", error);
+        }
+      });
+
+      // Close popup when clicking outside
+      document.addEventListener("click", e => {
+        if (
+          !searchInput.contains(e.target) &&
+          !searchResults.contains(e.target)
+        ) {
+          searchResults.style.display = "none";
+        }
+      });
+    </script>
+  </body>
+</html>

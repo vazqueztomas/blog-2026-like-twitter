@@ -1,0 +1,146 @@
+{% extends "base.html" %} {% block content %}
+<div style="text-align: center; margin-bottom: 40px">
+  <div style="margin-bottom: 15px">
+    {% if profile_user.profile_picture %}
+    <img
+      src="{{ profile_user.profile_picture }}"
+      id="profile-pic-preview"
+      alt="{{ profile_user.username }}"
+      style="
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid var(--primary-color);
+      " />
+    {% else %}
+    <img
+      src="https://ui-avatars.com/api/?name={{ profile_user.username }}&background=random&size=120"
+      id="profile-pic-preview"
+      alt="{{ profile_user.username }}"
+      style="
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 4px solid var(--primary-color);
+      " />
+    {% endif %}
+  </div>
+
+  <h1>@{{ profile_user.username }}</h1>
+
+  <div style="margin-bottom: 20px; font-size: 1.1rem">
+    <a
+      href="/u/{{ profile_user.username }}/following"
+      style="text-decoration: none; color: inherit; margin-right: 20px">
+      <strong style="color: var(--heading-color)">{{ following_count }}</strong>
+      Following
+    </a>
+    <a
+      href="/u/{{ profile_user.username }}/followers"
+      style="text-decoration: none; color: inherit">
+      <strong style="color: var(--heading-color)">{{ followers_count }}</strong>
+      Followers
+    </a>
+  </div>
+
+  {% if user and user.id != profile_user.id %}
+  <form
+    action="/u/{{ profile_user.username }}/follow"
+    method="post"
+    style="box-shadow: none; background: transparent; padding: 0">
+    <button
+      type="submit"
+      style="background-color: {{ 'grey' if is_following else 'var(--primary-color)' }}">
+      {{ 'Unfollow' if is_following else 'Follow' }}
+    </button>
+  </form>
+  {% endif %} {% if user and user.id == profile_user.id %}
+  <form
+    action="/profile/picture"
+    method="post"
+    enctype="multipart/form-data"
+    style="
+      margin-top: 20px;
+      background: transparent;
+      box-shadow: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    ">
+    <label
+      for="file"
+      style="
+        cursor: pointer;
+        background-color: #e2e8f0;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        transition: background 0.3s;
+      "
+      onmouseover="this.style.backgroundColor='#cbd5e0'"
+      onmouseout="this.style.backgroundColor='#e2e8f0'"
+      >Choose New Photo</label
+    >
+    <input
+      type="file"
+      name="file"
+      id="file"
+      accept="image/*"
+      style="display: none"
+      onchange="document.getElementById('upload-btn').style.display = 'inline-block'; var reader = new FileReader(); reader.onload = function(e) { document.getElementById('profile-pic-preview').src = e.target.result; }; reader.readAsDataURL(this.files[0]);" />
+    <button
+      type="submit"
+      id="upload-btn"
+      style="
+        font-size: 0.9rem;
+        padding: 8px 16px;
+        margin-top: 10px;
+        display: none;
+      ">
+      Save Change
+    </button>
+  </form>
+  {% endif %}
+</div>
+
+<h2>Posts by {{ profile_user.username }}</h2>
+
+{% if posts %} {% for post in posts %}
+<div class="feed-container">
+  <div class="post" style="position: relative">
+    <div class="post-bullet"></div>
+
+    <div class="post-header">
+      {% if post.author.profile_picture %}
+      <img
+        src="{{ post.author.profile_picture }}"
+        alt="{{ post.author.username }}"
+        class="post-avatar-small" />
+      {% else %}
+      <img
+        src="https://ui-avatars.com/api/?name={{ post.author.username }}&background=random"
+        alt="{{ post.author.username }}"
+        class="post-avatar-small" />
+      {% endif %}
+      <div class="post-user-info">
+        <a href="/u/{{ post.author.username }}" class="post-user-link"
+          >@{{ post.author.username }}</a
+        >
+        <span class="post-date">{{ post.date.strftime('%Y-%m-%d') }}</span>
+      </div>
+    </div>
+
+    <div class="meta" style="margin-left: 52px">
+      {% for tag in post.tag_list %}
+      <span class="tag">#{{ tag }}</span>
+      {% endfor %}
+    </div>
+    <h2>{{ post.title }}</h2>
+    <div>{{ post.content | safe }}</div>
+  </div>
+</div>
+{% endfor %} {% else %}
+<p style="text-align: center">This user hasn't posted anything yet.</p>
+{% endif %} {% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %} {% block content %} {% if user %}
+<h1>Your Feed</h1>
+{% else %}
+<h1>Global Feed</h1>
+{% endif %}
+
+<button
+  onclick="document.getElementById('filter-form').style.display = document.getElementById('filter-form').style.display === 'none' ? 'flex' : 'none'"
+  style="margin-bottom: 20px">
+  Filter Posts
+</button>
+
+<form
+  action="/"
+  method="get"
+  class="filter-section"
+  id="filter-form"
+  style="display: none">
+  <input
+    type="text"
+    name="q"
+    placeholder="Search by title..."
+    value="{{ request.query_params.get('q', '') }}" />
+  <input
+    type="text"
+    name="tag"
+    placeholder="Filter by tag..."
+    value="{{ request.query_params.get('tag', '') }}" />
+  <input
+    type="date"
+    name="date"
+    value="{{ request.query_params.get('date', '') }}" />
+  <button type="submit">Filter</button>
+  {% if request.query_params %}
+  <a
+    href="/"
+    style="
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: bold;
+      margin-left: 10px;
+    "
+    >Clear</a
+  >
+  {% endif %}
+</form>
+
+{% if posts %} {% for post in posts %}
+<div class="feed-container">
+  <div class="post" style="position: relative">
+    <div class="post-bullet"></div>
+
+    <div class="post-header">
+      {% if post.author.profile_picture %}
+      <img
+        src="{{ post.author.profile_picture }}"
+        alt="{{ post.author.username }}"
+        class="post-avatar-small" />
+      {% else %}
+      <img
+        src="https://ui-avatars.com/api/?name={{ post.author.username }}&background=random"
+        alt="{{ post.author.username }}"
+        class="post-avatar-small" />
+      {% endif %}
+      <div class="post-user-info">
+        <a href="/u/{{ post.author.username }}" class="post-user-link"
+          >@{{ post.author.username }}</a
+        >
+        <span class="post-date">{{ post.date.strftime('%Y-%m-%d') }}</span>
+      </div>
+    </div>
+
+    <div class="meta" style="margin-left: 52px">
+      {% for tag in post.tag_list %}
+      <span class="tag">#{{ tag }}</span>
+      {% endfor %}
+    </div>
+    <h2>{{ post.title }}</h2>
+    <div>{{ post.content | safe }}</div>
+  </div>
+</div>
+{% endfor %} {% else %}
+<p>No posts yet. Go to Admin to create one!</p>
+{% endif %} {% endblock %}
